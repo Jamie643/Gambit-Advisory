@@ -332,8 +332,7 @@ def send_telegram_picks(picks: list[dict[str, Any]], header_line: str) -> None:
     lines = [header_line, ""]
     for idx, p in enumerate(picks, start=1):
         lines.append(
-            f"{idx}. {p['match']} ({p['competition']})
-"
+            f"{idx}. {p['match']} ({p['competition']})\n"
             f"   Kickoff: {p['kickoff_time']} WAT | ID: {p['game_id']} | "
             f"{p['selection']} @ {p['odds']:.2f}"
         )
