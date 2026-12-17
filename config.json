@@ -1,0 +1,23 @@
+{
+  "max_odds": 1.95,
+  "lookahead_hours": 24,
+  "market_name": "Draw or Any Clean Sheet",
+  "market_id": "",
+  "selection_name": "No",
+  "notify_empty": false,
+  "min_delay_seconds": 1.0,
+  "max_delay_seconds": 2.0,
+  "max_pages": 15,
+  "allowed_competition_exceptions": [
+    "EFL Trophy"
+  ],
+  "excluded_amateur_keywords": [
+    "national league north",
+    "national league south",
+    "isthmian",
+    "southern league",
+    "northern premier",
+    "amateur",
+    "regional cup"
+  ]
+}
