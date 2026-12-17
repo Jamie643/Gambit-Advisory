@@ -177,16 +177,38 @@ def fetch_upcoming_football_events(
             "pageNum": str(page),
             "_t": str(int(time.time() * 1000)),
         }
+        resp = None
         try:
             resp = session.get(UPCOMING_EVENTS_URL, params=params, timeout=20)
             resp.raise_for_status()
             payload = resp.json()
         except (requests.RequestException, ValueError) as exc:
+            status = resp.status_code if resp is not None else "unavailable"
+            content_type = (
+                resp.headers.get("Content-Type", "unavailable")
+                if resp is not None
+                else "unavailable"
+            )
+            snippet = (resp.text if resp is not None else str(exc))[:200].replace("\n", " ")
+            print(
+                f"[DEBUG] Upcoming events page {page}: HTTP {status}, "
+                f"Content-Type={content_type}, body={snippet!r}"
+            )
             print(f"[WARN] Upcoming events page {page} failed: {exc}")
             break
 
-        data = payload.get("data") or {}
-        tournaments = data.get("tournaments") or []
+        data = (payload.get("data") or {}) if isinstance(payload, dict) else {}
+        tournaments = (data.get("tournaments") or []) if isinstance(data, dict) else []
+        if page == 1 or not tournaments:
+            if isinstance(payload, dict):
+                summary = f"top-level keys={list(payload)[:20]}"
+            else:
+                snippet = resp.text[:200].replace("\n", " ")
+                summary = f"body={snippet!r}"
+            print(
+                f"[DEBUG] Upcoming events page {page}: HTTP {resp.status_code}, "
+                f"Content-Type={resp.headers.get('Content-Type', 'unavailable')}, {summary}"
+            )
         if not tournaments:
             break
 
