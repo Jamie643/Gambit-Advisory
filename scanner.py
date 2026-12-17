@@ -197,6 +197,11 @@ def fetch_upcoming_football_events(
             print(f"[WARN] Upcoming events page {page} failed: {exc}")
             break
 
+        if page == 1 and isinstance(payload, dict) and not payload.get("data"):
+            print(f"bizCode: {payload.get('bizCode')}")
+            print(f"message: {payload.get('message')}")
+            print(f"innerMsg: {payload.get('innerMsg')}")
+
         data = (payload.get("data") or {}) if isinstance(payload, dict) else {}
         tournaments = (data.get("tournaments") or []) if isinstance(data, dict) else []
         if page == 1 or not tournaments:
